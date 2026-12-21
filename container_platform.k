@@ -2,18 +2,18 @@ namespace container_platform;
 import std;
 import .internal.platform_val;
 struct Choice { index: i64 = -1, digest: u8[..71] = "", size: i64 = 0 }
-fn platform_diagnostic(rc: i64) -> const u8[:] {
+inline fn platform_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 1 { return "invalid target"; } if rc == 2 { return "invalid image index"; } if rc == 3 { return "malformed manifest descriptor"; } return "no matching platform";
 }
-fn token(s: const u8[:]) -> bool {
+inline fn token(s: const u8[:]) -> bool {
     if s.len == 0 || s.len > 64 { return false; }
     for c in s { if !(c >= 97 && c <= 122) && !(c >= 48 && c <= 57) && c != 95 && c != 45 && c != 46 { return false; } } return true;
 }
-fn digest_ok(s: const u8[:]) -> bool {
+inline fn digest_ok(s: const u8[:]) -> bool {
     if s.len != 71 || !starts_with(s, "sha256:") { return false; }
     for b in s[7..] { if !(b >= 97 && b <= 102) && !(b >= 48 && b <= 57) { return false; } } return true;
 }
-fn compatible(arch: const u8[:], wanted: const u8[:], actual: const u8[:]) -> bool {
+inline fn compatible(arch: const u8[:], wanted: const u8[:], actual: const u8[:]) -> bool {
     if wanted == actual { return true; }
     if arch == "arm64" { return (wanted == "" && actual == "v8") || (wanted == "v8" && actual == ""); }
     if arch == "amd64" { return (wanted == "" && actual == "v1") || (wanted == "v1" && actual == ""); }
